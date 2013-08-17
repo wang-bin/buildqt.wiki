@@ -1,4 +1,3 @@
-
 scripts are in buildqt/windows
 
 Edit the following vars in buildqt/windows/env.bat
@@ -54,3 +53,4 @@ for mingw, run
 * shortcut for each mkspec
 * resolve headers
 * packing with qt.conf
+* detect compiler(arch...), Qt version(for different configure options)
