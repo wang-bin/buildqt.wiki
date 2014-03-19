@@ -18,6 +18,7 @@ Solution:
 include KHR/khrplatform.h in qopengl.h after include <GLES2/gl2.h>
 
 qml link error(also happens in some desktop build):
+
     linking /opt/qt5-n9/qtbase/lib/libQt5Qml.so.5.2.1
     .obj/YarrInterpreter.o: In function `JSC::Yarr::ByteCompiler::compile(WTF::BumpPointerAllocator*)':
     YarrInterpreter.cpp:(.text._ZN3JSC4Yarr12ByteCompiler7compileEPN3WTF20BumpPointerAllocatorE[JSC::Yarr::ByteCompiler::compile(WTF::BumpPointerAllocator*)]+0x470): undefined reference to `JSC::Yarr::newlineCreate()'
