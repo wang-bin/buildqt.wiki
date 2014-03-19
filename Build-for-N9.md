@@ -9,3 +9,9 @@ http://qt-project.org/wiki/Category:Devices
 http://wiki.maemo.org/Qt5-Maemo5/Development
 
     configure -release -shared -pch -optimized-qmake -continue -javascript-jit -no-separate-debug-info -silent -accessibility -largefile -developer-build -opensource -nomake examples -nomake tests -confirm-license -device linux-maemo-n9-g++  -device-option CROSS_COMPILE=arm-none-linux-gnueabi-  -sysroot /opt/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1_slim/  -qt-xcb -make libs
+
+
+Build error:
+https://bugreports.qt-project.org/browse/QTBUG-35765
+Solution:
+include KHR/khrplatform.h in qopengl.h after include <GLES2/gl2.h>
