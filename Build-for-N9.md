@@ -44,12 +44,13 @@ collect2: ld returned 1 exit status
 solution:
 in `qtdeclarative/src/3rdparty/masm/yarr/YarrPattern.h`, change to
     
-    static CharacterClass* newlineCreate() { return 0};
-static CharacterClass* digitsCreate() {return 0};
-static CharacterClass* spacesCreate() { return 0};
-static CharacterClass* wordcharCreate() { return 0};
-static CharacterClass* nondigitsCreate() { return 0};
-static CharacterClass* nonspacesCreate() { return 0};
-static CharacterClass* nonwordcharCreate() { return 0};
+    static CharacterClass* newlineCreate() { return 0;}
+    static CharacterClass* digitsCreate() {return 0;}
+    static CharacterClass* spacesCreate() { return 0;}
+    static CharacterClass* wordcharCreate() { return 0;}
+    static CharacterClass* nondigitsCreate() { return 0;}
+    static CharacterClass* nonspacesCreate() { return 0;}
+    static CharacterClass* nonwordcharCreate() { return 0;}
+
 
 
