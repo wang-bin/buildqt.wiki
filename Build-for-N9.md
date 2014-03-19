@@ -54,4 +54,13 @@ in `qtdeclarative/src/3rdparty/masm/yarr/YarrPattern.h`, change to
     static CharacterClass* nonwordcharCreate() { return 0;}
 
 
+qtmm:
+
+    .moc/moc_qgraphicsvideoitem.cpp: In static member function 'static void QGraphicsVideoItem::qt_static_metacall(QObject*, QMetaObject::Call, int, void**)':
+    .moc/moc_qgraphicsvideoitem.cpp:106: error: invalid use of incomplete type 'struct QGraphicsVideoItemPrivate'
+    .moc/../../../../../qt-everywhere-opensource-src-5.2.1/qtmultimedia/src/multimediawidgets/qgraphicsvideoitem.h:57: error: forward declaration of 'struct QGraphicsVideoItemPrivate'
+    .moc/moc_qgraphicsvideoitem.cpp:107: error: invalid use of incomplete type 'struct QGraphicsVideoItemPrivate'
+    .moc/../../../../../qt-everywhere-opensource-src-5.2.1/qtmultimedia/src/multimediawidgets/qgraphicsvideoitem.h:57: error: forward declaration of 'struct QGraphicsVideoItemPrivate'
+    .moc/moc_qgraphicsvideoitem.cpp:108: error: invalid use of incomplete type 'struct QGraphicsVideoItemPrivate'
+    .moc/../../../../../qt-everywhere-opensource-src-5.2.1/qtmultimedia/src/multimediawidgets/qgraphicsvideoitem.h:57: error: forward declaration of 'struct QGraphicsVideoItemPrivate'
 
