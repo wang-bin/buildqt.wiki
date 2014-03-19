@@ -11,7 +11,45 @@ http://wiki.maemo.org/Qt5-Maemo5/Development
     configure -release -shared -pch -optimized-qmake -continue -javascript-jit -no-separate-debug-info -silent -accessibility -largefile -developer-build -opensource -nomake examples -nomake tests -confirm-license -device linux-maemo-n9-g++  -device-option CROSS_COMPILE=arm-none-linux-gnueabi-  -sysroot /opt/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1_slim/  -qt-xcb -make libs
 
 
-Build error:
+opengl build error:
 https://bugreports.qt-project.org/browse/QTBUG-35765
+
 Solution:
 include KHR/khrplatform.h in qopengl.h after include <GLES2/gl2.h>
+
+qml link error(also happens in some desktop build):
+    linking /opt/qt5-n9/qtbase/lib/libQt5Qml.so.5.2.1
+.obj/YarrInterpreter.o: In function `JSC::Yarr::ByteCompiler::compile(WTF::BumpPointerAllocator*)':
+YarrInterpreter.cpp:(.text._ZN3JSC4Yarr12ByteCompiler7compileEPN3WTF20BumpPointerAllocatorE[JSC::Yarr::ByteCompiler::compile(WTF::BumpPointerAllocator*)]+0x470): undefined reference to `JSC::Yarr::newlineCreate()'
+YarrInterpreter.cpp:(.text._ZN3JSC4Yarr12ByteCompiler7compileEPN3WTF20BumpPointerAllocatorE[JSC::Yarr::ByteCompiler::compile(WTF::BumpPointerAllocator*)]+0x4b0): undefined reference to `JSC::Yarr::wordcharCreate()'
+.obj/YarrPattern.o: In function `JSC::Yarr::YarrPattern::spacesCharacterClass()':
+YarrPattern.cpp:(.text._ZN3JSC4Yarr11YarrPattern20spacesCharacterClassEv[JSC::Yarr::YarrPattern::spacesCharacterClass()]+0x20): undefined reference to `JSC::Yarr::spacesCreate()'
+.obj/YarrPattern.o: In function `JSC::Yarr::YarrPatternConstructor::atomBuiltInCharacterClass(JSC::Yarr::BuiltInCharacterClassID, bool)':
+YarrPattern.cpp:(.text._ZN3JSC4Yarr22YarrPatternConstructor25atomBuiltInCharacterClassENS0_23BuiltInCharacterClassIDEb[JSC::Yarr::YarrPatternConstructor::atomBuiltInCharacterClass(JSC::Yarr::BuiltInCharacterClassID, bool)]+0x218): undefined reference to `JSC::Yarr::newlineCreate()'
+YarrPattern.cpp:(.text._ZN3JSC4Yarr22YarrPatternConstructor25atomBuiltInCharacterClassENS0_23BuiltInCharacterClassIDEb[JSC::Yarr::YarrPatternConstructor::atomBuiltInCharacterClass(JSC::Yarr::BuiltInCharacterClassID, bool)]+0x254): undefined reference to `JSC::Yarr::wordcharCreate()'
+YarrPattern.cpp:(.text._ZN3JSC4Yarr22YarrPatternConstructor25atomBuiltInCharacterClassENS0_23BuiltInCharacterClassIDEb[JSC::Yarr::YarrPatternConstructor::atomBuiltInCharacterClass(JSC::Yarr::BuiltInCharacterClassID, bool)]+0x290): undefined reference to `JSC::Yarr::spacesCreate()'
+YarrPattern.cpp:(.text._ZN3JSC4Yarr22YarrPatternConstructor25atomBuiltInCharacterClassENS0_23BuiltInCharacterClassIDEb[JSC::Yarr::YarrPatternConstructor::atomBuiltInCharacterClass(JSC::Yarr::BuiltInCharacterClassID, bool)]+0x2cc): undefined reference to `JSC::Yarr::digitsCreate()'
+.obj/YarrPattern.o: In function `JSC::Yarr::YarrPattern::wordcharCharacterClass()':
+YarrPattern.cpp:(.text._ZN3JSC4Yarr11YarrPattern22wordcharCharacterClassEv[JSC::Yarr::YarrPattern::wordcharCharacterClass()]+0x24): undefined reference to `JSC::Yarr::wordcharCreate()'
+.obj/YarrPattern.o: In function `JSC::Yarr::YarrPattern::newlineCharacterClass()':
+YarrPattern.cpp:(.text._ZN3JSC4Yarr11YarrPattern21newlineCharacterClassEv[JSC::Yarr::YarrPattern::newlineCharacterClass()]+0x24): undefined reference to `JSC::Yarr::newlineCreate()'
+.obj/YarrPattern.o: In function `JSC::Yarr::YarrPattern::digitsCharacterClass()':
+YarrPattern.cpp:(.text._ZN3JSC4Yarr11YarrPattern20digitsCharacterClassEv[JSC::Yarr::YarrPattern::digitsCharacterClass()]+0x24): undefined reference to `JSC::Yarr::digitsCreate()'
+.obj/YarrPattern.o: In function `JSC::Yarr::YarrPatternConstructor::atomCharacterClassBuiltIn(JSC::Yarr::BuiltInCharacterClassID, bool)':
+YarrPattern.cpp:(.text._ZN3JSC4Yarr22YarrPatternConstructor25atomCharacterClassBuiltInENS0_23BuiltInCharacterClassIDEb[JSC::Yarr::YarrPatternConstructor::atomCharacterClassBuiltIn(JSC::Yarr::BuiltInCharacterClassID, bool)]+0x60): undefined reference to `JSC::Yarr::nondigitsCreate()'
+YarrPattern.cpp:(.text._ZN3JSC4Yarr22YarrPatternConstructor25atomCharacterClassBuiltInENS0_23BuiltInCharacterClassIDEb[JSC::Yarr::YarrPatternConstructor::atomCharacterClassBuiltIn(JSC::Yarr::BuiltInCharacterClassID, bool)]+0xac): undefined reference to `JSC::Yarr::nonwordcharCreate()'
+YarrPattern.cpp:(.text._ZN3JSC4Yarr22YarrPatternConstructor25atomCharacterClassBuiltInENS0_23BuiltInCharacterClassIDEb[JSC::Yarr::YarrPatternConstructor::atomCharacterClassBuiltIn(JSC::Yarr::BuiltInCharacterClassID, bool)]+0x134): undefined reference to `JSC::Yarr::nonspacesCreate()'
+collect2: ld returned 1 exit status
+
+solution:
+in `qtdeclarative/src/3rdparty/masm/yarr/YarrPattern.h`, change to
+    
+    static CharacterClass* newlineCreate() { return 0};
+static CharacterClass* digitsCreate() {return 0};
+static CharacterClass* spacesCreate() { return 0};
+static CharacterClass* wordcharCreate() { return 0};
+static CharacterClass* nondigitsCreate() { return 0};
+static CharacterClass* nonspacesCreate() { return 0};
+static CharacterClass* nonwordcharCreate() { return 0};
+
+
