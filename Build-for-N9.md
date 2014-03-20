@@ -64,9 +64,9 @@ qtmm:
     .moc/moc_qgraphicsvideoitem.cpp:108: error: invalid use of incomplete type 'struct QGraphicsVideoItemPrivate'
     .moc/../../../../../qt-everywhere-opensource-src-5.2.1/qtmultimedia/src/multimediawidgets/qgraphicsvideoitem.h:57: error: forward declaration of 'struct QGraphicsVideoItemPrivate'
 
-#### freetype
+#### alternative libs
 header is missing. need freetype 2.4.3
- libfontconfig.so.1.4.4
+ libfontconfig.so.1.4.4 OpenVG 1.1
 
 ### Problems:
 rpath, install, prefix
