@@ -64,3 +64,8 @@ qtmm:
     .moc/moc_qgraphicsvideoitem.cpp:108: error: invalid use of incomplete type 'struct QGraphicsVideoItemPrivate'
     .moc/../../../../../qt-everywhere-opensource-src-5.2.1/qtmultimedia/src/multimediawidgets/qgraphicsvideoitem.h:57: error: forward declaration of 'struct QGraphicsVideoItemPrivate'
 
+
+
+### Problems:
+rpath, install, prefix
+
