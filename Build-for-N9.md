@@ -68,6 +68,8 @@ qtmm:
 header is missing. need freetype 2.4.3
  libfontconfig.so.1.4.4 OpenVG 1.1
 
+    configure -release -shared -pch -optimized-qmake -continue -javascript-jit -no-separate-debug-info -silent -accessibility -largefile -developer-build -opensource -nomake examples -nomake tests -confirm-license -device linux-maemo-n9-g++  -device-option CROSS_COMPILE=arm-none-linux-gnueabi-  -sysroot /opt/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1_slim/  -qt-xcb -make libs -prefix /opt/qt5-meego -system-freetype  -fontconfig -no-icu
+
 ### Problems:
 rpath, install, prefix
 
