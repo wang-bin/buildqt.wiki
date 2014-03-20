@@ -17,7 +17,7 @@ https://bugreports.qt-project.org/browse/QTBUG-35765
 Solution:
 include KHR/khrplatform.h in qopengl.h after include <GLES2/gl2.h>
 
-qml link error(also happens in some desktop build):
+qml link error(also happens in some desktop build. But no if disable icu and enable freetype):
 
     linking /opt/qt5-n9/qtbase/lib/libQt5Qml.so.5.2.1
     .obj/YarrInterpreter.o: In function `JSC::Yarr::ByteCompiler::compile(WTF::BumpPointerAllocator*)':
@@ -64,7 +64,9 @@ qtmm:
     .moc/moc_qgraphicsvideoitem.cpp:108: error: invalid use of incomplete type 'struct QGraphicsVideoItemPrivate'
     .moc/../../../../../qt-everywhere-opensource-src-5.2.1/qtmultimedia/src/multimediawidgets/qgraphicsvideoitem.h:57: error: forward declaration of 'struct QGraphicsVideoItemPrivate'
 
-
+#### freetype
+header is missing. need freetype 2.4.3
+ libfontconfig.so.1.4.4
 
 ### Problems:
 rpath, install, prefix
