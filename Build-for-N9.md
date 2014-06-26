@@ -11,6 +11,14 @@ http://wiki.maemo.org/Qt5-Maemo5/Development
     configure -release -shared -pch -optimized-qmake -continue -javascript-jit -no-separate-debug-info -silent -accessibility -largefile -developer-build -opensource -nomake examples -nomake tests -confirm-license -device linux-maemo-n9-g++  -device-option CROSS_COMPILE=arm-none-linux-gnueabi-  -sysroot /opt/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1_slim/  -qt-xcb -make libs
 
 
+Qt5.3.1
+=======
+
+1. dbus link error:
+
+remove qdbusmarshaller.cpp in dbus.pro. already included in qdbusargument.cpp
+
+
 opengl build error:
 https://bugreports.qt-project.org/browse/QTBUG-35765
 
