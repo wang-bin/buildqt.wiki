@@ -85,3 +85,8 @@ rpath, install, prefix
 1. dbus link error:
 
 remove qdbusmarshaller.cpp in dbus.pro. already included in qdbusargument.cpp
+
+configure:
+
+    configure -release -shared -pch -optimized-qmake -continue -no-separate-debug-info -accessibility -largefile -developer-build -opensource -nomake examples -nomake tests -confirm-license -device linux-maemo-n9-g++  -device-option CROSS_COMPILE=arm-none-linux-gnueabi-  -sysroot /opt/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1_slim/  -qt-xcb -make libs -prefix /opt/qt531-meego -system-freetype  -fontconfig -no-icu -skip qtwebkit -skip qtxmlpatterns -skip qtscript -system-libpng -system-pcre
+
