@@ -73,6 +73,10 @@ header is missing. need freetype 2.4.3
 ### Problems:
 rpath, install, prefix
 
+    qmake -set QT_SYSROOT_USER xxx
+
+qconfig.pri: use QT_SYSROOT_USER instead
+
 
 
 ### Qt5.3.1
@@ -90,3 +94,9 @@ configure:
 
     configure -release -shared -pch -optimized-qmake -continue -no-separate-debug-info -accessibility -largefile -developer-build -opensource -nomake examples -nomake tests -confirm-license -device linux-maemo-n9-g++  -device-option CROSS_COMPILE=arm-none-linux-gnueabi-  -sysroot /opt/QtSDK/Madde/sysroots/harmattan_sysroot_10.2011.34-1_slim/  -qt-xcb -make libs -prefix /opt/qt531-meego -system-freetype  -fontconfig -no-icu -skip qtwebkit -skip qtxmlpatterns -skip qtscript -system-libpng -system-pcre
 
+
+opengl error: 
+    
+    Warning: QXcbIntegration: Cannot create platform OpenGL context, neither GLX nor EGL are enabled
+    Fatal: Failed to create OpenGL context for format QSurfaceFormat(version 2.0, options QFlags(), depthBufferSize 24, redBufferSize -1, greenBufferSize -1, blueBufferSize -1, alphaBufferSize -1, stencilBufferSize 8, samples -1, swapBehavior 2, swapInterval 1, profile  0) 
+Aborte
