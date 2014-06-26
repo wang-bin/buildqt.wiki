@@ -79,7 +79,7 @@ rpath, install, prefix
 
 0. qmutex_linux.cpp link error
 
-    #ifdef QT_LINUX_FUTEX
+    `#ifdef QT_LINUX_FUTEX`
 
 
 1. dbus link error:
