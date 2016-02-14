@@ -113,7 +113,7 @@ exec configure (Do not add "-qt-xcb"), View output：
 
 XCB .................. yes (system library)
 
-    * EGL on X ........... yes //The result is yes to solve the problem
+      EGL on X ........... yes //The result is yes to solve the problem
       GLX ................ yes
       MIT-SHM ............ yes
       Xcb-Xlib ........... yes
