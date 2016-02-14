@@ -99,4 +99,33 @@ opengl error:
     
     Warning: QXcbIntegration: Cannot create platform OpenGL context, neither GLX nor EGL are enabled
     Fatal: Failed to create OpenGL context for format QSurfaceFormat(version 2.0, options QFlags(), depthBufferSize 24, redBufferSize -1, greenBufferSize -1, blueBufferSize -1, alphaBufferSize -1, stencilBufferSize 8, samples -1, swapBehavior 2, swapInterval 1, profile  0) 
-Aborte
+
+scratchbox: apt-get install libxcb-atom libxcb-event libxcb-icccm libxcb-image libxcb-keysyms libxcb-property libxcb-sync libxcb-xfixes
+
+not scratchbox: to http://mirror.thecust.net/harmattan-dev.nokia.com/pool/harmattan/free/x/xcb-util/ download package（
+You need to download the dependent packages）
+
+cd QT_SOURCE_DIR/qtbase/config.tests/qpa/xcb-glx, add "DEFINES += SUPPORT_X11" to xcb-glx.pro
+
+cd QT_SOURCE_DIR/qtbase
+
+exec configure (Do not add "-qt-xcb"), View output：
+
+XCB .................. yes (system library)
+
+    * EGL on X ........... yes //The result is yes to solve the problem
+      GLX ................ yes
+      MIT-SHM ............ yes
+      Xcb-Xlib ........... yes
+      Xcursor ............ yes (loaded at runtime)
+      Xfixes ............. yes (loaded at runtime)
+      Xi ................. yes (loaded at runtime)
+      Xi2 ................ no
+      Xinerama ........... yes (loaded at runtime)
+      Xrandr ............. yes (loaded at runtime)
+      Xrender ............ yes
+      XKB ................ no
+      XShape ............. yes
+      XSync .............. yes
+      XVideo ............. yes
+
